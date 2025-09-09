@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Kartiki ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(135deg, #6a11cb 0%, #2575fc 50%, #ff6a88 100%);
+  overflow-x: hidden;
+  color: #fff;
+  position: relative;
+  padding: 20px; /* ensures spacing on small screens */
+}
+
+.container, .message-box, .response-box {
+  position: relative;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 100%;
+  max-width: 600px;
+  animation: slideIn 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  z-index: 10;
+  color: #fff;
+  margin: auto;
+}
+
+    .container::before, .message-box::before, .response-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+      border-radius: 25px;
+      z-index: -1;
+    }
+
+    .header-img {
+      width: 150px;
+      height: 150px;
+      margin-bottom: 20px;
+      border-radius: 50%;
+      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      object-fit: cover;
+      animation: pulse 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.05); }
+    }
+
+    h1, h2 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 { font-size: 2.5em; }
+    h2 { font-size: 1.8em; }
+
+    input[type="password"] {
+      padding: 15px 20px;
+      font-size: 18px;
+      margin: 20px 0;
+      width: 85%;
+      border-radius: 15px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    input[type="password"]::placeholder {
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    input[type="password"]:focus {
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: scale(1.02);
+      box-shadow: 0 5px 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn {
+      padding: 15px 30px;
+      font-size: 18px;
+      color: white;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      margin: 10px;
+      min-width: 150px;
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      font-family: inherit;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      box-shadow: 0 5px 15px rgba(255, 75, 43, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 75, 43, 0.4);
+    }
+
+    .btn-yes {
+      background: linear-gradient(45deg, #56ab2f, #a8e6cf);
+      box-shadow: 0 5px 15px rgba(86, 171, 47, 0.3);
+    }
+
+    .btn-yes:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(86, 171, 47, 0.4);
+    }
+
+    .btn-no {
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .btn-no:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+    }
+
+    .message {
+      margin: 15px 0;
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .success { color: #b3ffcc; }
+    .error { color: #ffb3b3; }
+
+    .message-box, .response-box {
+      display: none;
+      max-width: 800px;
+      animation: fadeInUp 1.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+      margin: 15px 0;
+      font-weight: 300;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    .highlight {
+      font-weight: 600;
+      color: #ffd700;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 8s infinite linear;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% {
+        transform: translateY(-10vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Enhanced hearts */
+    .heart {
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      transform: rotate(45deg);
+      animation: floatHeart 8s infinite;
+      opacity: 0;
+      z-index: 1;
+      filter: drop-shadow(0 2px 5px rgba(255, 107, 107, 0.3));
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+      border-radius: 50%;
+    }
+    .heart::before { top: -12px; left: 0; }
+    .heart::after { left: -12px; top: 0; }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(45deg) scale(0);
+        opacity: 0;
+      }
+      10% {
+        transform: translateY(-50px) rotate(45deg) scale(1);
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(45deg) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* Screen transitions */
+    .slide-out-left {
+      animation: slideOutLeft 1s forwards;
+    }
+
+    .slide-out-right {
+      animation: slideOutRight 1s forwards;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideOutLeft {
+      to {
+        transform: translateX(-100vw) rotate(-10deg);
+        opacity: 0;
+      }
+    }
+
+    @keyframes slideOutRight {
+      to {
+        transform: translateX(100vw) rotate(10deg);
+        opacity: 0;
+      }
+    }
+
+    /* Loading animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-left: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+  .container, .message-box, .response-box {
+    padding: 20px;
+    width: 100%;
+    max-width: 95%;
+  }
+
+  h1 { font-size: 1.8em; }
+  h2 { font-size: 1.3em; }
+  p { font-size: 15px; }
+
+  .btn {
+    padding: 10px 18px;
+    font-size: 15px;
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.5em; }
+  h2 { font-size: 1.1em; }
+  p { font-size: 14px; line-height: 1.5; }
+
+  .header-img {
+    width: 120px;
+    height: 120px;
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Password Screen -->
+  <div class="container" id="login-box">
+    <div class="heart-icon" style="font-size: 60px; margin-bottom: 20px;">💝</div>
+    <h2>🔒 Enter the Magic Code</h2>
+    <p style="font-size: 16px; opacity: 0.8; margin-bottom: 20px;">
+      To unlock this special message...
+    </p>
+    <input type="password" id="password" placeholder="Enter the special number">
+    <br>
+    <button class="btn btn-primary" onclick="checkPassword()">Unlock My Heart</button>
+    <div class="message error" id="error"></div>
+    <div class="message success" id="success">✅ Welcome to something magical!</div>
+  </div>
+
+  <!-- Main Message -->
+  <div class="message-box" id="message-box">
+    <img src="https://i.pinimg.com/originals/f2/bd/10/f2bd102f9fc67e029ecd85a6ff8f8c4d.png" class="header-img" alt="Special moment">
+    <h1>💕 Dearest Kartiki 💕</h1>
+    <p>
+      I still remember our first real conversation at the stationary store on 
+      <span class="highlight">4th September 2025</span>. That moment changed everything for me.
+      It wasn't just a chance meeting—it was the beginning of something beautiful.
+    </p>
+    <p>
+      Your presence lights up my entire world. Your smile is like sunshine breaking through clouds,
+      and your eyes... I could spend forever getting lost in them. Every little gesture you make,
+      every word you speak, makes my heart dance with joy. 💫
+    </p>
+    <p>
+      Kartiki, what I feel for you goes beyond simple attraction. You've become the melody in my thoughts,
+      the reason I smile without realizing it. I want to create countless beautiful memories with you,
+      to be the person who makes you laugh until your cheeks hurt, and to show you just how special you are.
+    </p>
+    <h2 style="color: #ffd700; margin-top: 30px;">Will you go out with me? 🌹</h2>
+    <p style="font-size: 16px; opacity: 0.9; margin: 20px 0;">
+      Take your time... but know that my heart is hoping for a yes 💖
+    </p>
+    
+    <div style="margin-top: 30px;">
+      <button class="btn btn-yes" onclick="sendResponse('yes')">
+        Yes, I'd love to! 💖
+      </button>
+      <button class="btn btn-no" onclick="sendResponse('no')">
+        I need to think about it 💭
+      </button>
+    </div>
+  </div>
+
+  <!-- Response Screen -->
+  <div class="response-box" id="response-box">
+    <div id="response-content"></div>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bg-music" loop>
+    <source src="https://www.soundjay.com/misc/sounds/magic-chime-02.wav" type="audio/mpeg">
+  </audio>
+
+  <script>
+    // Initialize EmailJS
+    emailjs.init("YOUR_USER_ID"); // You'll need to replace this with your EmailJS user ID
+
+    let attemptCount = 0;
+    const maxAttempts = 5;
+
+    function checkPassword() {
+      const input = document.getElementById("password").value.trim();
+      const error = document.getElementById("error");
+      const success = document.getElementById("success");
+      const loginBox = document.getElementById("login-box");
+      const messageBox = document.getElementById("message-box");
+
+      attemptCount++;
+
+      const hints = [
+        "💡 Hint: It's a very special number for me ❤️",
+        "🎂 Hint: Think about a meaningful date in my life 🥰",
+        "🔢 Hint: It's exactly 7 digits, no letters!",
+        "📅 Hint: It's a date format - DDMMYYYY 😉",
+        "❤️ Final hint: 5th November 2008 - a day that means everything! 💕"
+      ];
+
+      if (input === "5112008" || input === "05112008") {
+        error.textContent = "";
+        error.style.display = "none";
+        success.style.display = "block";
+
+        // Smooth transition
+        loginBox.classList.add("slide-out-left");
+        
+        setTimeout(() => {
+          loginBox.style.display = "none";
+          messageBox.style.display = "block";
+          playBackgroundMusic();
+          startAnimations();
+        }, 1000);
+
+      } else {
+        const hintIndex = Math.min(attemptCount - 1, hints.length - 1);
+        error.textContent = "❌ " + hints[hintIndex];
+        error.style.display = "block";
+        success.style.display = "none";
+        
+        // Shake animation for wrong password
+        loginBox.style.animation = "none";
+        setTimeout(() => {
+          loginBox.style.animation = "shake 0.5s ease-in-out";
+        }, 10);
+      }
+    }
+
+    // Add shake animation
+    const shakeStyle = document.createElement('style');
+    shakeStyle.textContent = `
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-10px); }
+        75% { transform: translateX(10px); }
+      }
+    `;
+    document.head.appendChild(shakeStyle);
+
+    function playBackgroundMusic() {
+      const music = document.getElementById("bg-music");
+      music.play().catch(e => console.log("Music autoplay prevented"));
+    }
+
+    function sendResponse(response) {
+      const messageBox = document.getElementById("message-box");
+      const responseBox = document.getElementById("response-box");
+      const responseContent = document.getElementById("response-content");
+
+      // Show loading
+      responseContent.innerHTML = `
+        <div style="font-size: 24px; margin-bottom: 20px;">📧</div>
+        <h2>Sending your response...</h2>
+        <div class="loading"></div>
+        <p>Please wait while we notify about your decision 💌</p>
+      `;
+
+      messageBox.classList.add("slide-out-left");
+      
+      setTimeout(() => {
+        messageBox.style.display = "none";
+        responseBox.style.display = "block";
+        
+        // Send emails
+        sendEmails(response);
+      }, 1000);
+    }
+
+    async function sendEmails(response) {
+      const responseContent = document.getElementById("response-content");
+      
+      try {
+        // Email template data
+        const templateParams = {
+          to_name: "Friend",
+          response: response === 'yes' ? "YES! She said YES! 💖🎉" : "She needs time to think about it 💭",
+          message: response === 'yes' ? 
+            "Kartiki has accepted the proposal! Time to celebrate! 🎊" : 
+            "Kartiki needs some time to think. Let's be patient and supportive. 🤗",
+          timestamp: new Date().toLocaleString()
+        };
+
+        // Note: In a real implementation, you would use EmailJS service
+        // For demonstration, we'll simulate the email sending
+        
+        await simulateEmailSending();
+        
+        // Show success response
+        if (response === 'yes') {
+          responseContent.innerHTML = `
+            <div style="font-size: 80px; margin-bottom: 20px;">🎉</div>
+            <h1 style="color: #56ab2f;">Thank You, Kartiki! 💖</h1>
+            <p style="font-size: 20px; margin: 20px 0;">
+              You've just made me the happiest person in the world! 
+            </p>
+            <p>
+              I promise to make every moment special for you. 
+              Get ready for amazing adventures together! 🌟
+            </p>
+            <div style="margin-top: 30px;">
+              <button class="btn btn-primary" onclick="openWhatsApp()">
+                Let's Plan Our First Date! 💕
+              </button>
+            </div>
+          `;
+          createCelebrationEffect();
+        } else {
+          responseContent.innerHTML = `
+            <div style="font-size: 60px; margin-bottom: 20px;">💭</div>
+            <h2 style="color: #feca57;">That's Perfectly Okay 🤗</h2>
+            <p>
+              Thank you for your honesty. Take all the time you need.
+              Whatever you decide, I respect and appreciate you. 
+            </p>
+            <p>
+              You're amazing just as you are, and that will never change! 💫
+            </p>
+            <div style="margin-top: 30px;">
+              <button class="btn btn-primary" onclick="openWhatsApp()">
+                Let's Stay Friends 😊
+              </button>
+            </div>
+          `;
+        }
+
+      } catch (error) {
+        responseContent.innerHTML = `
+          <div style="font-size: 60px; margin-bottom: 20px;">💌</div>
+          <h2>Response Noted! 📝</h2>
+          <p>Your response has been recorded. Thank you for letting me know! 💕</p>
+          <div style="margin-top: 30px;">
+            <button class="btn btn-primary" onclick="openWhatsApp()">
+              Continue to WhatsApp 💬
+            </button>
+          </div>
+        `;
+      }
+    }
+
+
+
+    function openWhatsApp() {
+      const msg = encodeURIComponent("Hi! I saw your proposal page 💕");
+      const phone = "918624011532";
+      window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+    }
+
+    function createCelebrationEffect() {
+      // Create confetti effect
+      for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+          createConfetti();
+        }, i * 100);
+      }
+    }
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.innerHTML = ["🎉", "💖", "🌟", "💕", "🎊"][Math.floor(Math.random() * 5)];
+      confetti.style.position = "absolute";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.top = "-50px";
+      confetti.style.fontSize = "30px";
+      confetti.style.pointerEvents = "none";
+      confetti.style.animation = `floatHeart ${3 + Math.random() * 2}s linear forwards`;
+      document.body.appendChild(confetti);
+      
+      setTimeout(() => confetti.remove(), 5000);
+    }
+
+    function startAnimations() {
+      // Create floating particles
+      setInterval(createParticle, 200);
+      
+      // Create floating hearts
+      setInterval(createHeart, 800);
+    }
+
+    function createParticle() {
+      const particleTypes = ['particle-1', 'particle-2', 'particle-3'];
+      const particle = document.createElement("div");
+      particle.className = `particle ${particleTypes[Math.floor(Math.random() * particleTypes.length)]}`;
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.animationDelay = Math.random() * 3 + "s";
+      particle.style.animationDuration = (8 + Math.random() * 6) + "s";
+      document.body.appendChild(particle);
+      
+      setTimeout(() => particle.remove(), 15000);
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+      heart.style.animationDelay = Math.random() + "s";
+      document.body.appendChild(heart);
+      
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    // Allow Enter key to submit password
+    document.getElementById("password").addEventListener("keypress", function(event) {
+      if (event.key === "Enter") {
+        checkPassword();
+      }
+    });
+
+    // Prevent right-click and text selection for a more immersive experience
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("selectstart", e => e.preventDefault());
+
+  </script>
+</body>
+</html>
